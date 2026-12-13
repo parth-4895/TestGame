@@ -1,0 +1,23 @@
+name: Build game bundle
+
+on:
+  push:
+    branches: [codex/platform-bundle-workflow]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      game-ref:
+        description: Existing game tag matching v plus manifest.version
+        required: true
+        default: v1.0.0
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: parth-4895/Game_Host_Monorepo/.github/workflows/reusable-game-bundle.yml@0afab3d33abb349361f2c4b8c7e991aca3d85183
+    with:
+      game-ref: ${{ inputs.game-ref || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
+      platform-ref: 0afab3d33abb349361f2c4b8c7e991aca3d85183
