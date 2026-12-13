@@ -3,6 +3,7 @@ name: Build game bundle
 on:
   push:
     branches: [codex/platform-bundle-workflow]
+    tags: ['v*']
   workflow_dispatch:
     inputs:
       game-ref:
@@ -18,5 +19,5 @@ jobs:
   build:
     uses: parth-4895/Game_Host_Monorepo/.github/workflows/reusable-game-bundle.yml@c7d413beee5b42e89744eee532238150a2f141a6
     with:
-      game-ref: ${{ inputs.game-ref || 'v1.0.0' }}
+      game-ref: ${{ inputs.game-ref || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
       platform-ref: c7d413beee5b42e89744eee532238150a2f141a6
