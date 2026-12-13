@@ -17,7 +17,9 @@ permissions:
 
 jobs:
   build:
-    uses: parth-4895/Game_Host_Monorepo/.github/workflows/reusable-game-bundle.yml@c7d413beee5b42e89744eee532238150a2f141a6
+    uses: parth-4895/Game_Host_Monorepo/.github/workflows/reusable-game-bundle.yml@db46448c23f72c7419d71ca4b812d2c3e6c3d088
+    secrets:
+      platform-read-token: ${{ secrets.PLATFORM_READ_TOKEN }}
     with:
       game-ref: ${{ inputs.game-ref || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
-      platform-ref: c7d413beee5b42e89744eee532238150a2f141a6
+      platform-ref: db46448c23f72c7419d71ca4b812d2c3e6c3d088
