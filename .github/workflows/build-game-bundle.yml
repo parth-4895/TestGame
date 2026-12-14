@@ -20,4 +20,4 @@ jobs:
     uses: parth-4895/Game_Host_Monorepo/.github/workflows/reusable-game-bundle.yml@0afab3d33abb349361f2c4b8c7e991aca3d85183
     with:
       game-ref: ${{ inputs.game-ref || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'v1.0.0' }}
-      platform-ref: 0afab3d33abb349361f2c4b8c7e991aca3d85183
+      platform-ref: 4aa1592cb9a4ba2fca04385bba9a46d0209b54a8

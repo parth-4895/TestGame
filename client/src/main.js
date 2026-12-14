@@ -1,4 +1,4 @@
-import { ConsoleSDK } from "@console/sdk";
+import { ConsoleSDK } from "@parthgoyal123/console-sdk";
 import "./style.css";
 
 const GAME_ID = "3cd7b52f-a08b-441a-a160-1bcd6d1bfe66";

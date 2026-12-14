@@ -10,8 +10,8 @@
     "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
-    "@console/sdk": "workspace:*",
-    "game-plugin-sdk": "workspace:*",
+    "@parthgoyal123/console-sdk": "^1.0.0",
+    "game-plugin-sdk": "^1.0.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
