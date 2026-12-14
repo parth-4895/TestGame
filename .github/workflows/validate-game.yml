@@ -1,0 +1,29 @@
+name: Validate standalone game package
+on:
+  push:
+    branches: [master, "codex/**"]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.6.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install published dependencies outside the platform workspace
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Run plugin tests
+        run: pnpm test
+      - name: Build the browser game
+        run: pnpm build
