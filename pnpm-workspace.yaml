@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@parthgoyal123/console-sdk-shared@1.0.0'
+  - '@parthgoyal123/console-sdk@1.0.0'
+  - game-plugin-sdk@1.0.0
