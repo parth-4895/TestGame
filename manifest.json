@@ -3,7 +3,7 @@
   "gameId": "3cd7b52f-a08b-441a-a160-1bcd6d1bfe66",
   "publicName": "community/mini-connect-4",
   "displayName": "Mini Connect-4",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "sdkVersion": "^1.0.0",
   "executionModel": "sync_state",
   "playerConfig": {
